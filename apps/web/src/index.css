@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+/* By default hover styles are off when the main input is touch, even if a mouse is used. */
+@custom-variant hover (&:hover);
+
+body {
+  @apply bg-slate-100 text-slate-900;
+}
