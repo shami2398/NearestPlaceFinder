@@ -13,7 +13,7 @@ The project simulates nearest-driver matching, as in Rapido or Uber. It implemen
 You need [Node.js](https://nodejs.org) 22.12 or newer, or 24. It was tested with 24.14.1 on Windows 11. No database, account or API key is needed.
 
 ```sh
-git clone <repository-url>
+git clone https://github.com/shami2398/NearestPlaceFinder.git
 cd NearestPlaceFinder
 npm install
 ```
@@ -267,25 +267,25 @@ To repeat this, run `npm run build`, start the API with `npm run start:server` a
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph browser["Browser (apps/web)"]
-    dash[Dashboard]
-    vis[Live Visualization]
-    bench[Benchmark Lab]
-    exp[Experiment Lab]
+    dash["Dashboard"]
+    bench["Benchmark Lab"]
+    exp["Experiment Lab"]
+    vis["Live Visualization"]
   end
   subgraph server["Express API (apps/server)"]
-    routes[Routes and validation]
-    services[Driver store, timed searches, benchmarks]
+    routes["Routes and validation"]
+    services["Driver store, timed searches, benchmarks"]
   end
-  core["packages/core<br/>grid, brute force, heap, data generator"]
-  bench -->|"POST /api/benchmarks"| routes
-  exp -->|"datasets, drivers, search"| routes
+  core["<b>packages/core</b><br/>grid, brute force, heap, data generator"]
+  dash -.->|"shows latest results from"| bench
+  dash -.->|"shows latest results from"| exp
+  bench -->|"POST /api/benchmarks"| server
+  exp -->|"datasets, drivers, search"| server
   routes --> services
   services --> core
   vis -->|"runs in the browser"| core
-  bench -.->|latest results| dash
-  exp -.->|latest results| dash
 ```
 
 The algorithms live in one package without any UI or HTTP code. The API and the browser run the same code, so what you watch is what is measured.
